@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>My TODO List</h1>
+
+    <form action="/add" method="post" class="form">
+      <input type="text" name="task" placeholder="Enter task" required>
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <ul>
+      <% tasks.forEach(function(task, index) { %>
+        <li>
+          <span><%= task %></span>
+
+          <form action="/delete" method="post">
+            <input type="hidden" name="index" value="<%= index %>">
+            <button type="submit" class="delete-btn">Delete</button>
+          </form>
+        </li>
+      <% }); %>
+    </ul>
+  </div>
+
+</body>
+</html>
